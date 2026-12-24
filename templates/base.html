@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tasks{% endblock %}</title>
+  <!-- Alloy CSS, its fonts, and its dark theme for people whose system is dark. -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/alloy.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/fonts/fonts.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@alloyhtml/css@1/dist/themes/dark.min.css" media="(prefers-color-scheme: dark)">
+</head>
+<body class="bg-base">
+  <header class="bg-raised border-bottom border-subtle">
+    <div class="container-960 flex flex-items-center flex-justify-between padding-y-16">
+      <a href="/" class="a a-color-reset h6 font-weight-700 text-primary">Alloy starter</a>
+      <a href="https://alloyhtml.com/docs" class="a text-body-2">Alloy CSS docs</a>
+    </div>
+  </header>
+  <main class="container-960 padding-y-40 padding-y-24-sm">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

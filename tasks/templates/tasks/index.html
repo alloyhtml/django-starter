@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="flex flex-items-center flex-justify-between flex-gap-16 margin-bottom-20">
+  <div>
+    <h1 class="h4 font-weight-700 text-primary">Tasks</h1>
+    <p class="text-body-2 text-secondary margin-top-4">{{ open }} open, {{ done }} done</p>
+  </div>
+  <!-- Opens the dialog below. No script: the browser does it. -->
+  <button type="button" commandfor="new-task" command="show-modal" class="button bg-primary-1 border-primary-1 text-white padding-x-16 hover-bg-primary-2 hover-border-primary-2">New task</button>
+</div>
+
+<div class="bg-raised border border-subtle rounded-8">
+  {% for task in tasks %}
+  <div class="flex flex-items-center flex-gap-12 padding-x-16 padding-y-12 border-bottom border-subtle">
+    <form method="post" action="{% url 'toggle' task.pk %}">
+      {% csrf_token %}
+      <button type="submit" class="button button-sm bg-transparent border-subtle text-primary padding-x-12">{% if task.done %}Undo{% else %}Done{% endif %}</button>
+    </form>
+    <span class="grow-1 min-width-0 text-body-2 {% if task.done %}text-muted{% else %}text-primary{% endif %}">{{ task.title }}</span>
+    <!-- A menu is a popover: Esc or a click outside closes it. -->
+    <button type="button" popovertarget="menu-{{ task.pk }}" aria-label="More for {{ task.title }}" class="button button-sm bg-transparent border-transparent text-secondary padding-x-8">More</button>
+    <div id="menu-{{ task.pk }}" popover class="menu menu-end padding-8 bg-raised border border-subtle rounded-8 shadow-3">
+      <form method="post" action="{% url 'delete' task.pk %}">
+        {% csrf_token %}
+        <button type="submit" class="a a-color-reset block width-100 text-left padding-x-12 padding-y-8 rounded-4 text-body-2 text-red-1 hover-bg-surface">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% empty %}
+  <p class="padding-24 text-body-2 text-secondary text-center">No tasks yet.</p>
+  {% endfor %}
+</div>
+
+<!-- The dialog: Esc, a click outside or Cancel closes it. -->
+<dialog id="new-task" closedby="any" aria-labelledby="new-task-title" class="dialog bg-raised rounded-8 padding-24 width-50 width-90-sm">
+  <form method="post" action="{% url 'add' %}">
+    {% csrf_token %}
+    <h2 id="new-task-title" class="h5 font-weight-600 text-primary margin-bottom-16">New task</h2>
+    <label for="title" class="block text-body-3 font-weight-500 text-secondary margin-bottom-4">Title</label>
+    <input id="title" name="title" class="field" required autocomplete="off">
+    <div class="flex flex-justify-end flex-gap-8 margin-top-20">
+      <button type="button" commandfor="new-task" command="close" class="button bg-transparent border-transparent text-primary padding-x-16">Cancel</button>
+      <button type="submit" class="button bg-primary-1 border-primary-1 text-white padding-x-16 hover-bg-primary-2 hover-border-primary-2">Add</button>
+    </div>
+  </form>
+</dialog>
+{% endblock %}
