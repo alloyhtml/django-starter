@@ -1,4 +1,5 @@
 # Notes for AI tools
+
 ## Styling: Alloy CSS
 
 This app is styled with Alloy CSS, linked in the layout's `<head>`. When you write or change a page:
