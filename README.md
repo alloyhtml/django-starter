@@ -4,6 +4,8 @@ A small task list in Django, styled with [Alloy CSS](https://alloyhtml.com).
 
 There's no JavaScript and no build step. The "New task" dialog is a `<dialog>`, each row's menu is a popover, and every action is a plain form post with Django's CSRF token, so it all works with JavaScript turned off. It pairs well with htmx if you add it later.
 
+A walkthrough of what's in here: [alloyhtml.com/articles/django-css-without-build](https://alloyhtml.com/articles/django-css-without-build/).
+
 ## Run it
 
 ```
